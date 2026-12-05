@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DropTimer — Fortnite timers, shop & event calendar</title>
+  <meta name="description" content="Fortnite season countdown, item shop reset timer, daily item shop, news and event calendar." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#">DROP<span>TIMER</span></a>
+    <nav>
+      <a href="#timers">Timers</a>
+      <a href="#calendar">Calendar</a>
+      <a href="#shop">Item Shop</a>
+      <a href="#news">News</a>
+      <a href="#map">Map</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- SEASON HERO -->
+    <section class="hero" id="top">
+      <p class="eyebrow" id="season-name">Current Season</p>
+      <h1>Season ends in</h1>
+      <div class="big-countdown" id="season-countdown">
+        <div><b data-u="d">--</b><small>days</small></div>
+        <div><b data-u="h">--</b><small>hours</small></div>
+        <div><b data-u="m">--</b><small>mins</small></div>
+        <div><b data-u="s">--</b><small>secs</small></div>
+      </div>
+      <div class="progress"><div class="bar" id="season-bar"></div></div>
+      <p class="muted" id="season-meta"></p>
+    </section>
+
+    <!-- RESET TIMERS -->
+    <section id="timers">
+      <h2>Reset timers</h2>
+      <div class="timer-grid">
+        <article class="timer-card">
+          <h3>Item Shop reset</h3>
+          <p class="t" id="t-shop">--:--:--</p>
+          <p class="muted">Every day at 00:00 UTC · <span id="t-shop-local"></span></p>
+        </article>
+        <article class="timer-card">
+          <h3>Daily quests</h3>
+          <p class="t" id="t-daily">--:--:--</p>
+          <p class="muted">Every day at 00:00 UTC</p>
+        </article>
+        <article class="timer-card">
+          <h3>Weekly quests</h3>
+          <p class="t" id="t-weekly">--:--:--</p>
+          <p class="muted">Thursdays 14:00 UTC (approx.)</p>
+        </article>
+        <article class="timer-card accent">
+          <h3>Next event</h3>
+          <p class="t" id="t-next">--:--:--</p>
+          <p class="muted" id="t-next-name">—</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CALENDAR -->
+    <section id="calendar">
+      <div class="cal-head">
+        <h2>Event calendar</h2>
+        <div class="cal-nav">
+          <button id="cal-prev" aria-label="Previous month">‹</button>
+          <span id="cal-title"></span>
+          <button id="cal-next" aria-label="Next month">›</button>
+        </div>
+      </div>
+      <div class="legend" id="legend"></div>
+      <div class="cal-wrap">
+        <div class="cal-grid" id="cal-grid"></div>
+        <aside class="upcoming">
+          <h3>Upcoming</h3>
+          <ul id="upcoming-list"></ul>
+          <p class="tiny">Times shown in your local time zone. Dates marked (est.) are estimates.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SHOP -->
+    <section id="shop">
+      <div class="row-head">
+        <h2>Today's Item Shop</h2>
+        <input id="shop-search" type="search" placeholder="Search items…" />
+      </div>
+      <div class="shop-grid" id="shop-grid"><p class="muted">Loading shop…</p></div>
+    </section>
+
+    <!-- NEWS -->
+    <section id="news">
+      <h2>News</h2>
+      <div class="news-grid" id="news-grid"><p class="muted">Loading news…</p></div>
+    </section>
+
+    <!-- MAP -->
+    <section id="map">
+      <h2>Current map</h2>
+      <div class="map-box" id="map-box"><p class="muted">Loading map…</p></div>
+    </section>
+  </main>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-card">
+      <button class="close" id="modal-close" aria-label="Close">×</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Fan-made site. Not affiliated with or endorsed by Epic Games. Fortnite is a trademark of Epic Games, Inc.</p>
+    <p>Shop, news &amp; map data from <a href="https://fortnite-api.com" target="_blank" rel="noopener">fortnite-api.com</a>.</p>
+  </footer>
+
+  <script src="events.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
